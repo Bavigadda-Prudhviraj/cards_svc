@@ -10,7 +10,7 @@ spring:
     name: cards_svc
 
   datasource:
-    url: jdbc:mysql://localhost:3306/cards
+    url: jdbc:mysql://host.docker.internal:3306/cards
     username: root
     password: Prudhviraj@852
 

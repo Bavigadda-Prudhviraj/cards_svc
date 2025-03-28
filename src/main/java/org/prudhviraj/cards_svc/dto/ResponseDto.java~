@@ -1,0 +1,4 @@
+package org.prudhviraj.cards_svc.dto;
+
+public class ResponseDto {
+}

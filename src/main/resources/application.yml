@@ -10,7 +10,8 @@ spring:
     name: cards_svc
 
   datasource:
-    url: jdbc:mysql://host.docker.internal:3306/cards
+    #url: jdbc:mysql://host.docker.internal:3306/cards
+    url: jdbc:mysql://localhost:3306/cards
     username: root
     password: Prudhviraj@852
 
@@ -22,6 +23,17 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect  # Updated as MySQL8Dialect is deprecated
         format_sql: true
     show-sql: true
+
+  config:
+    import:
+      - "application_dev.yml"
+      - "application_qa.yml"
+      - "application_stage.yml"
+      - "application_prod.yml"
+
+  profiles:
+    active:
+      - "dev"
 
   flyway:
     enabled: true
@@ -43,3 +55,13 @@ spring:
             descriptor:
               sql:
                 BasicBinder: TRACE
+build:
+  version: "5.0"  # Default version identifier
+
+accounts:
+  message: "Welcome to Save Money Bank - Default environment APIs for Cards Microservice"
+  contactDetails:
+    name: "Bavigadda Prudhviraj"
+    email: "prudhviraj.default@example.com"  # Default email
+  onCallSupport:
+    - +91 9998887777  # Default support number for general use

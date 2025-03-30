@@ -1,7 +1,7 @@
 package org.prudhviraj.cards_svc.controller;
 
 import org.prudhviraj.cards_svc.constants.CardsConstants;
-import org.prudhviraj.cards_svc.dto.CardsContactInfoDto;
+import org.prudhviraj.cards_svc.dto.*;
 import org.prudhviraj.cards_svc.dto.CardsDto;
 import org.prudhviraj.cards_svc.dto.ErrorResponseDto;
 import org.prudhviraj.cards_svc.dto.ResponseDto;
@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -20,7 +19,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
-import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -46,7 +44,7 @@ public class CardsController {
         this.iCardsService = iCardsService;
     }
 
-    @Value("${build.version}")
+    @Value("${build.version:unknown}")
     private String buildVersion;
 
     @Autowired
@@ -180,6 +178,23 @@ public class CardsController {
         }
     }
 
+    @Operation(
+            summary = "Get the build version of the application",
+            description = "Returns the build version of the application as a string."
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "HTTP Status OK"
+            ),
+            @ApiResponse(
+                    responseCode = "500",
+                    description = "HTTP Status Internal Server Error",
+                    content = @Content(
+                            schema = @Schema(implementation = ErrorResponseDto.class)
+                    )
+            )
+    })
     @GetMapping(path = "/build-info")
     public ResponseEntity<String> getBuildVersion() {
         return ResponseEntity

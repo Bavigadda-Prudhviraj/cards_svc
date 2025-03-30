@@ -6,7 +6,7 @@ spring:
     name: cards_svc
 
   config:
-    import: "configserver:http://localhost:8071/"
+    import: "optional:configserver:http://localhost:8071/"
 
   profiles:
     active: "dev"
@@ -17,8 +17,8 @@ spring:
     password: "guest"
 
   datasource:
-    #url: jdbc:mysql://host.docker.internal:3306/cards
     url: jdbc:mysql://localhost:3306/cards
+    #url: jdbc:mysql://host.docker.internal:3306/cards
     username: root
     password: Prudhviraj@852
 

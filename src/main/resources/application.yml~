@@ -17,10 +17,10 @@ spring:
     password: "guest"
 
   datasource:
-    #url: jdbc:mysql://localhost:3306/cards
-    url: jdbc:mysql://host.docker.internal:3306/cards
+    url: jdbc:mysql://localhost:3308/cards
+    #url: jdbc:mysql://host.docker.internal:3308/cards
     username: root
-    password: Prudhviraj@852
+    password: root
 
   jpa:
     hibernate:

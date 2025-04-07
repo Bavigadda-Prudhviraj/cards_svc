@@ -47,7 +47,9 @@ spring:
 
 logging:
   level:
-    root: INFO  # Global logging level (DEBUG, INFO, WARN, ERROR)
+    org:
+      prudhviraj:
+        cards_svc: DEBUG
 
 management:
   endpoints:
@@ -57,6 +59,8 @@ management:
   endpoint:
     health:
       show-details: always
+      probes:
+        enabled: true
     shutdown:
       access: unrestricted
   health:
@@ -74,9 +78,10 @@ endpoints:
 
 eureka:
   instance:
-    instance-id: ${HOSTNAME}:${spring.application.name}:${server.port}  # Unique instance ID
+    instance-id: ${spring.application.name}:${server.port}  # Unique instance ID
     preferIpAddress: true
-    appname: cards
+    hostname: cards
+  #    appname: cards
   client:
     fetchRegistry: true
     registerWithEureka: true

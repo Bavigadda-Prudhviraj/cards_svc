@@ -6,6 +6,8 @@ import org.prudhviraj.cards_svc.dto.CardsDto;
 import org.prudhviraj.cards_svc.dto.ErrorResponseDto;
 import org.prudhviraj.cards_svc.dto.ResponseDto;
 import org.prudhviraj.cards_svc.service.ICardsService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
@@ -43,6 +45,8 @@ public class CardsController {
     public CardsController(ICardsService iCardsService) {
         this.iCardsService = iCardsService;
     }
+
+    private static final Logger logger = LoggerFactory.getLogger(CardsController.class);
 
     @Value("${build.version:unknown}")
     private String buildVersion;
@@ -99,9 +103,11 @@ public class CardsController {
             )
     })
     @GetMapping("/fetch")
-    public ResponseEntity<CardsDto> fetchCardDetails(@RequestParam
+    public ResponseEntity<CardsDto> fetchCardDetails(@RequestHeader("saveMoneyBank-correlation-id") String correlationId,
+            @RequestParam
                                                      @Pattern(regexp="(^$|[0-9]{10})",message = "Mobile number must be 10 digits")
                                                      String mobileNumber) {
+        logger.debug("saveMoneyBank-correlation-id found: {} ", correlationId);
         CardsDto cardsDto = iCardsService.fetchCard(mobileNumber);
         return ResponseEntity.status(HttpStatus.OK).body(cardsDto);
     }

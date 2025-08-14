@@ -107,8 +107,10 @@ public class CardsController {
             @RequestParam
                                                      @Pattern(regexp="(^$|[0-9]{10})",message = "Mobile number must be 10 digits")
                                                      String mobileNumber) {
+        logger.debug("fetchCardDetails called from cards_svc");
         logger.debug("saveMoneyBank-correlation-id found: {} ", correlationId);
         CardsDto cardsDto = iCardsService.fetchCard(mobileNumber);
+        logger.debug("fetchCardDetails completed from cards_svc");
         return ResponseEntity.status(HttpStatus.OK).body(cardsDto);
     }
 

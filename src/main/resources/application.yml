@@ -50,6 +50,8 @@ logging:
     org:
       prudhviraj:
         cards_svc: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
 
 management:
   endpoints:
@@ -71,7 +73,9 @@ management:
   info:
     env:
       enabled: true
-
+  metrics:
+    tags:
+      application: ${spring.application.name}
 endpoints:
   shutdown:
     enabled: true
